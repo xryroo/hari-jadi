@@ -34,7 +34,7 @@ const CONFIG = {
 
   // Audio latar belakang
   musicPath: "assets/audio/lagu-kita.mp3",
-  musicLabel: "Our Favorite Song",
+  musicLabel: "Penjaga Hati - Nadhif Basalamah",
 
   // Teks ejekan tombol "Nggak Maafin" di Stage 2
   runawayTexts: [
