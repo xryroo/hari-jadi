@@ -45,9 +45,9 @@ const CONFIG = {
     "Klik yang pink aja ya ❤️",
   ],
 
-  // Link kustom untuk QR Code (kosongkan "" agar otomatis pakai URL browser saat ini)
-  // Isi jika ingin QR mengarah ke link hosting (misal: "https://anniv-kita.netlify.app")
-  shareUrl: "",
+  // Link online untuk QR Code (dipakai otomatis saat halaman dibuka dari folder lokal / localhost)
+  // Sesuai repo GitHub kamu: https://xryroo.github.io/hari-jadi/
+  shareUrl: "https://xryroo.github.io/hari-jadi/",
 
   // Halaman 3D Flipbook (minimal 4 spread / 8 halaman; ganti `image` dengan foto asli kalian)
   bookPages: [
@@ -583,8 +583,13 @@ const CONFIG = {
      4. Stage 0: Scannable Pink/White QR Code Generator
      ======================================================================== */
   function buildDirectStartUrl() {
-    const rawBase =
-      (CONFIG.shareUrl && CONFIG.shareUrl.trim()) || window.location.href;
+    const isLocalBrowser =
+      window.location.protocol === "file:" ||
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
+    const rawBase = isLocalBrowser
+      ? (CONFIG.shareUrl && CONFIG.shareUrl.trim()) || window.location.href
+      : window.location.href;
     try {
       const urlObj = new URL(rawBase, window.location.href);
       urlObj.searchParams.set("start", "1");
