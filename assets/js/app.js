@@ -40,7 +40,7 @@ const CONFIG = {
   runawayTexts: [
     "Yakin nih? 🥺",
     "Jangan gitu dong...",
-    "Tombolnya rusak 😜",
+    "Tombolnya rusak",
     "Eits, nggak kena! ✨",
     "Klik yang pink aja ya ❤️",
   ],
@@ -607,8 +607,7 @@ const CONFIG = {
         window.location.hostname === "127.0.0.1");
 
     if (isLocalOnly && qrCaption) {
-      qrCaption.textContent =
-        "Info: Link lokal hanya terbuka di perangkat ini. Buka via link GitHub Pages/hosting agar bisa di-scan HP pacar.";
+      qrCaption.textContent = "";
     }
 
     if (typeof window.QRCode === "function") {
@@ -660,7 +659,7 @@ const CONFIG = {
     ctx.fillStyle = "#b81d65";
     ctx.font = 'bold 20px "Quicksand", sans-serif';
     ctx.textAlign = "center";
-    ctx.fillText("Scan Aku ❤️ Ada Kejutan Untukmu", out.width / 2, size + 24);
+    ctx.fillText("Scan Saya ❤️ Ada Kejutan Untukmu", out.width / 2, size + 24);
 
     const link = document.createElement("a");
     link.download = "qr-kejutan-anniversary.png";
@@ -1409,7 +1408,9 @@ const CONFIG = {
           audioController.unlockAndPlay();
         }
       };
-      document.addEventListener("pointerdown", unlockOnFirstTap, { once: true });
+      document.addEventListener("pointerdown", unlockOnFirstTap, {
+        once: true,
+      });
       document.addEventListener("touchstart", unlockOnFirstTap, {
         once: true,
         passive: true,
