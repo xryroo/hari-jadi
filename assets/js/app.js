@@ -12,10 +12,10 @@
  *    Jika belum ada file MP3, aplikasi otomatis memutar melodi lembut bawaan.
  */
 
-const PARTNER_NAME = "LARA";
+const PARTNER_NAME = "SAYANG";
 
 const CONFIG = {
-  partnerName: "Lara",
+  partnerName: "Sayang",
   anniversaryDate: "Our Special Day ❤️",
 
   // Urutan kata morphing particle di Stage 1
