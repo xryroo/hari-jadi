@@ -4,17 +4,26 @@
  * and smoothly morphs a centered particle cloud through countdown & apology text.
  */
 (function (global) {
-  'use strict';
+  "use strict";
 
-  const RAIN_CHARS = ['0', '1', '♥', '✦', '0', '1', '♡'];
-  const PARTICLE_COLORS = ['#ff4d94', '#ff75ab', '#ff9ec7', '#ffd6e8', '#ffd97d', '#ffffff'];
+  const RAIN_CHARS = ["0", "1", "♥", "✦", "0", "1", "♡"];
+  const PARTICLE_COLORS = [
+    "#ff4d94",
+    "#ff75ab",
+    "#ff9ec7",
+    "#ffd6e8",
+    "#ffd97d",
+    "#ffffff",
+  ];
 
   class MatrixParticleEngine {
     constructor(canvas) {
       this.canvas = canvas;
-      this.ctx = canvas.getContext('2d', { alpha: false });
-      this.offscreen = document.createElement('canvas');
-      this.offCtx = this.offscreen.getContext('2d', { willReadFrequently: true });
+      this.ctx = canvas.getContext("2d", { alpha: false });
+      this.offscreen = document.createElement("canvas");
+      this.offCtx = this.offscreen.getContext("2d", {
+        willReadFrequently: true,
+      });
 
       this.width = 0;
       this.height = 0;
@@ -48,7 +57,7 @@
       this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
 
       // Fill initial midnight background
-      this.ctx.fillStyle = '#0d0a1a';
+      this.ctx.fillStyle = "#0d0a1a";
       this.ctx.fillRect(0, 0, this.width, this.height);
 
       // Reinitialize matrix rain columns
@@ -78,9 +87,9 @@
       fontPx = Math.max(32, Math.floor(fontPx));
 
       this.offCtx.font = `700 ${fontPx}px "Quicksand", "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
-      this.offCtx.textAlign = 'center';
-      this.offCtx.textBaseline = 'middle';
-      this.offCtx.fillStyle = '#ffffff';
+      this.offCtx.textAlign = "center";
+      this.offCtx.textBaseline = "middle";
+      this.offCtx.fillStyle = "#ffffff";
       this.offCtx.fillText(text, w / 2, h / 2);
 
       const imageData = this.offCtx.getImageData(0, 0, w, h).data;
@@ -135,7 +144,8 @@
           vx: 0,
           vy: 0,
           size: 1.8 + Math.random() * 2.1,
-          color: PARTICLE_COLORS[Math.floor(Math.random() * PARTICLE_COLORS.length)],
+          color:
+            PARTICLE_COLORS[Math.floor(Math.random() * PARTICLE_COLORS.length)],
           alpha: 0.9,
           active: true,
         });
@@ -180,12 +190,12 @@
       const ctx = this.ctx;
 
       // Translucent midnight trail fade
-      ctx.fillStyle = 'rgba(13, 10, 26, 0.22)';
+      ctx.fillStyle = "rgba(13, 10, 26, 0.22)";
       ctx.fillRect(0, 0, this.width, this.height);
 
       // 1. Draw Falling Pink Matrix Rain
       ctx.font = `600 ${this.fontSize}px "Courier Prime", monospace`;
-      ctx.textAlign = 'center';
+      ctx.textAlign = "center";
 
       for (let i = 0; i < this.columns.length; i++) {
         const col = this.columns[i];
@@ -197,10 +207,10 @@
           // Occasional bright sparkle glyph
           const isHighlight = Math.random() > 0.88;
           ctx.fillStyle = isHighlight
-            ? 'rgba(255, 224, 240, 0.92)'
-            : char === '♥' || char === '✦'
-            ? 'rgba(255, 77, 148, 0.65)'
-            : 'rgba(219, 64, 134, 0.42)';
+            ? "rgba(255, 224, 240, 0.92)"
+            : char === "♥" || char === "✦"
+              ? "rgba(255, 77, 148, 0.65)"
+              : "rgba(219, 64, 134, 0.42)";
           ctx.fillText(char, x, y);
         }
 
@@ -239,7 +249,7 @@
         ctx.save();
         ctx.globalAlpha = p.alpha;
         ctx.fillStyle = p.color;
-        ctx.shadowColor = p.active ? '#ff4d94' : 'transparent';
+        ctx.shadowColor = p.active ? "#ff4d94" : "transparent";
         ctx.shadowBlur = p.active ? 8 : 0;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
@@ -253,7 +263,7 @@
     start(words, onStepChange, onComplete) {
       this.stop();
       this.resize();
-      window.addEventListener('resize', this.onResize);
+      window.addEventListener("resize", this.onResize);
 
       this.isRunning = true;
       this.isDissolving = false;
@@ -261,7 +271,10 @@
 
       this.rafId = requestAnimationFrame(() => this.renderFrame());
 
-      const list = Array.isArray(words) && words.length > 0 ? words : ['3', '2', '1', 'SAYANG ❤️'];
+      const list =
+        Array.isArray(words) && words.length > 0
+          ? words
+          : ["3", "2", "1", "SAYANG ❤️"];
       let elapsed = 200;
 
       list.forEach((word, idx) => {
@@ -269,7 +282,7 @@
         const t = setTimeout(() => {
           if (!this.isRunning) return;
           this.morphToText(word);
-          if (typeof onStepChange === 'function') {
+          if (typeof onStepChange === "function") {
             onStepChange(idx, list.length, word);
           }
         }, elapsed);
@@ -281,8 +294,8 @@
       const dissolveTimer = setTimeout(() => {
         if (!this.isRunning) return;
         this.dissolveToStardust();
-        if (typeof onStepChange === 'function') {
-          onStepChange(list.length, list.length, '✨');
+        if (typeof onStepChange === "function") {
+          onStepChange(list.length, list.length, "✨");
         }
       }, elapsed + 200);
       this.timers.push(dissolveTimer);
@@ -291,7 +304,7 @@
       const doneTimer = setTimeout(() => {
         if (!this.isRunning) return;
         this.stop();
-        if (typeof onComplete === 'function') {
+        if (typeof onComplete === "function") {
           onComplete();
         }
       }, elapsed + 1650);
@@ -306,7 +319,7 @@
       }
       this.timers.forEach((t) => clearTimeout(t));
       this.timers = [];
-      window.removeEventListener('resize', this.onResize);
+      window.removeEventListener("resize", this.onResize);
     }
   }
 
